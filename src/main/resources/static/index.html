@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Management System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .card { border: 1px solid #ddd; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        input, button { padding: 10px; margin: 5px; border-radius: 4px; }
+        input { width: 200px; border: 1px solid #ddd; }
+        button { background: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .hidden { display: none; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏢 Attendance Management System</h1>
+        
+        <!-- Login/Register Section -->
+        <div class="card" id="loginSection">
+            <h3>🔐 Login / Register</h3>
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="login()">Login</button>
+            <button onclick="register()">Register</button>
+            <div id="loginMessage"></div>
+        </div>
+
+        <!-- User Attendance Section -->
+        <div class="card hidden" id="userSection">
+            <h3>👤 User Panel - Welcome, <span id="userName"></span></h3>
+            <button onclick="checkIn()">✅ Check In</button>
+            <button onclick="checkOut()">❌ Check Out</button>
+            <button onclick="viewHistory()">📊 View History</button>
+            <button onclick="logout()">🚪 Logout</button>
+            <div id="userMessage"></div>
+        </div>
+
+        <!-- Admin Section -->
+        <div class="card hidden" id="adminSection">
+            <h3>👨‍💼 Admin Dashboard</h3>
+            <button onclick="refreshDashboard()">🔄 Refresh Dashboard</button>
+            <button onclick="exportCSV()">📥 Export CSV</button>
+            <div id="dashboardData"></div>
+        </div>
+
+        <!-- Attendance History -->
+        <div class="card hidden" id="historySection">
+            <h3>📋 Attendance History</h3>
+            <div id="historyData"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
